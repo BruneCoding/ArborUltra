@@ -5,6 +5,9 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="color-scheme" content="dark">
         <title>Arbor Gaming Hub</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
         <style>
             :root {
                 --accent: #d7df1f;
@@ -966,7 +969,227 @@
                     transform:translate(-50%,-50%)
                 }
             }
-        </style>
+
+        /* ==================== KRILLION CARD ==================== */
+        .k-card{
+            position:relative;
+            width:100%;
+            min-width:760px;  
+          max-height: 360px; /* smaller card */
+            aspect-ratio:467/528;            /* matches the bg art */
+            overflow:hidden;
+            border-radius:40px;              /* matches .ss-card */
+            background:linear-gradient(#16354f 0%,#122c46 55%,#0c2038 100%);
+            box-shadow:0 18px 55px #0003, inset 0 1px 0 #ffffff12;
+            font-family:'Press Start 2P',monospace;
+            image-rendering:pixelated;
+        }
+        /* the official sky+sea art (sun, clouds, boat, sea all in it) */
+        .k-bg{
+            position:absolute;inset:0;
+            width:100%;height:77.5%;
+            object-fit:;
+            display:block;
+        }
+        .k-title-block{
+            position:absolute;left:50%;top:14%;transform:translateX(-50%);
+            text-align:center;width:100%;z-index:2;
+        }
+        .k-title{
+            margin:0;
+            font-size:clamp(22px,4.4vw,40px);
+            letter-spacing:.12em;
+            color:#e9f4f6;
+            line-height:1;user-select:none;
+            text-shadow:-4px -2px 0 #ff5f7a,4px 2px 0 #7fe3e0,0 0 14px rgba(255,255,255,.4);
+            animation:kGlitch 3.5s steps(1) infinite;
+        }
+        .k-title span{display:inline-block}
+        .k-title span:nth-child(1){transform:translate(-2px,-2px) skewX(-2deg)}
+        .k-title span:nth-child(2){transform:translate(2px,1px) skewX(1deg)}
+        .k-title span:nth-child(3){transform:translate(-1px,2px)}
+        .k-title span:nth-child(4){transform:translate(1px,-1px) skewX(-1deg)}
+        .k-title span:nth-child(5){transform:translate(-2px,1px)}
+        .k-title span:nth-child(6){transform:translate(2px,-2px) skewX(1deg)}
+        .k-title span:nth-child(7){transform:translate(-1px,1px)}
+        .k-title span:nth-child(8){transform:translate(1px,2px) skewX(2deg)}
+        @keyframes kGlitch{
+            0%,86%{margin-left:0}
+            87%{margin-left:-3px}
+            89%{margin-left:3px}
+            91%{margin-left:-1px}
+            93%{margin-left:0}
+        }
+        .k-subtitle{
+            margin-top:3.4%;
+            font-size:clamp(8px,1.4vw,13px);
+            letter-spacing:.8em;text-indent:.8em;
+            color:#4fb3cc;
+            text-shadow:2px 2px 0 rgba(255,255,255,.7);
+        }
+        .k-tagline{
+            margin-top:3%;
+            font-size:clamp(5px,.95vw,9px);
+            letter-spacing:.1em;
+            color:#3d7a8c;
+        }
+        /* sea creatures live in the bottom 19% (below the art's horizon) */
+        .k-krill{
+            position:absolute;right:9%;bottom:4%;width:7%;
+            z-index:2;
+            filter:drop-shadow(0 0 6px rgba(220,40,60,.8)) drop-shadow(0 0 16px rgba(220,40,60,.35));
+            animation:kSwim 3.5s ease-in-out infinite;
+        }
+        .k-krill svg{width:100%;display:block}
+        @keyframes kSwim{
+            0%,100%{transform:translateY(0) translateX(0)}
+            25%{transform:translateY(-7px) translateX(-5px)}
+            50%{transform:translateY(0) translateX(-9px)}
+            75%{transform:translateY(-7px) translateX(-5px)}
+        }
+        .k-fish{position:absolute;pointer-events:none;opacity:.85;animation:kFishL linear infinite;z-index:2}
+        .k-fish.f1{left:100%;top:85%;animation-duration:26s;animation-name:kFishL;width:4.5%}
+        .k-fish.f2{left:-10%;top:90%;animation-duration:34s;animation-name:kFishR;width:3.5%;animation-delay:2s}
+        .k-fish.f3{left:100%;top:94%;animation-duration:42s;animation-name:kFishL;width:3%;animation-delay:6s}
+        @keyframes kFishL{
+            0%{transform:translateX(0) translateY(0)}
+            25%{transform:translateX(-24vw) translateY(6px)}
+            50%{transform:translateX(-48vw) translateY(-5px)}
+            75%{transform:translateX(-72vw) translateY(6px)}
+            100%{transform:translateX(-100vw) translateY(0)}
+        }
+        @keyframes kFishR{
+            0%{transform:translateX(0) translateY(0) scaleX(-1)}
+            25%{transform:translateX(24vw) translateY(-6px) scaleX(-1)}
+            50%{transform:translateX(48vw) translateY(5px) scaleX(-1)}
+            75%{transform:translateX(72vw) translateY(-6px) scaleX(-1)}
+            100%{transform:translateX(100vw) translateY(0) scaleX(-1)}
+        }
+        .k-fish .tail{transform-origin:top left;animation:kTail .5s ease-in-out infinite alternate}
+        @keyframes kTail{from{transform:rotate(-18deg)}to{transform:rotate(14deg)}}
+        .k-bubble{
+            position:absolute;border:2px solid rgba(210,230,240,.7);
+            border-radius:50%;animation:kBubble 5s ease-in infinite;pointer-events:none;display:block;z-index:2;
+        }
+        @keyframes kBubble{
+            0%{transform:translateY(0);opacity:.9}
+            100%{transform:translateY(-28px);opacity:.1}
+        }
+
+        /* GAMEMODES */
+        .k-gamemodes{
+            position:absolute;left:6%;bottom:22.5%;
+            font-size:clamp(6px,1vw,10px);
+            letter-spacing:.3em;
+            color:#8fa8b5;
+            cursor:pointer;user-select:none;
+            display:flex;align-items:center;gap:9px;
+            transition:color .18s;z-index:4;
+        }
+        .k-gamemodes:hover,.k-gamemodes.open{color:#c9dde4}
+        .k-gamemodes .tri{
+            width:0;height:0;flex:none;
+            border-top:5px solid transparent;border-bottom:5px solid transparent;
+            border-left:8px solid currentColor;
+            transition:transform .18s;
+        }
+        .k-gamemodes.open .tri{transform:rotate(90deg)}
+        .k-modes-panel{
+            position:absolute;left:6%;bottom:30%;
+            background:rgba(13,30,52,.94);
+            border:2px solid #3a5c80;
+            box-shadow:0 8px 24px #0005, inset 0 0 14px rgba(80,140,190,.12);
+            padding:12px 14px;
+            max-width:78%;
+            opacity:0;transform:translateY(10px) scale(.98);
+            pointer-events:none;
+            transition:opacity .22s ease,transform .22s ease;
+            z-index:5;
+        }
+        .k-modes-panel.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+        .k-modes-panel .hp-title{
+            color:#e8455a;letter-spacing:.25em;
+            font-size:clamp(6px,1vw,9px);margin-bottom:9px;
+        }
+        .k-mode-opt{
+            display:flex;align-items:baseline;gap:9px;
+            font-size:clamp(5px,.9vw,8px);
+            letter-spacing:.08em;line-height:2;
+            color:#bcd3e4;
+            cursor:pointer;
+            padding:2px 6px;
+            border-left:3px solid transparent;
+            transition:background .15s,border-color .15s,color .15s;
+        }
+        .k-mode-opt:hover{background:rgba(111,216,234,.08)}
+        .k-mode-opt.sel{
+            border-left-color:#6fd8ea;
+            background:rgba(111,216,234,.12);
+            color:#fff;
+        }
+        .k-mode-opt .n{color:#35c8e8;flex:none}
+        .k-mode-opt .nm{color:#fff;flex:none}
+        .k-mode-opt .ds{color:#bcd3e4}
+
+        /* BEGIN DESCENT */
+        .k-begin{
+            position:absolute;left:50%;transform:translateX(-50%);
+            bottom:5%;
+            width:64%;
+            padding:clamp(9px,1.6vh,14px) 0;
+            background:#0a1622;
+            border:2px solid #6fd8ea;
+            color:#f2f6f8;
+            font-family:inherit;
+            font-size:clamp(8px,1.5vw,13px);
+            letter-spacing:.35em;text-indent:.35em;
+            text-align:center;cursor:pointer;
+            display:flex;align-items:center;justify-content:center;gap:12px;
+            box-shadow:0 0 0 2px rgba(111,216,234,.22), inset 0 0 12px rgba(111,216,234,.08);
+            transition:background .15s,box-shadow .15s;
+            z-index:4;
+        }
+        .k-begin:hover{
+            background:#0f2436;
+            box-shadow:0 0 0 2px rgba(111,216,234,.45),0 0 22px rgba(111,216,234,.35), inset 0 0 18px rgba(111,216,234,.18);
+        }
+        .k-begin:active{transform:translateX(-50%) translateY(2px)}
+        .k-begin .btri{
+            width:0;height:0;flex:none;
+            border-left:6px solid transparent;border-right:6px solid transparent;
+            border-top:8px solid #f2f6f8;
+            animation:kNudge 1.6s ease-in-out infinite;
+        }
+        @keyframes kNudge{
+            0%,100%{transform:translateY(0);opacity:1}
+            50%{transform:translateY(3px);opacity:.7}
+        }
+        .k-crt{
+            position:absolute;inset:0;pointer-events:none;z-index:8;
+            background:repeating-linear-gradient(to bottom,rgba(255,255,255,.05) 0 1px,rgba(0,0,0,.05) 1px 3px);
+        }
+        .k-vignette{
+            position:absolute;inset:0;pointer-events:none;z-index:7;
+            background:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.06) 0%,rgba(0,0,0,0) 55%,rgba(60,90,110,.25) 100%);
+        }
+        .k-glitchlines{position:absolute;inset:0;pointer-events:none;opacity:.5;z-index:9}
+        .k-glitchlines .gline{position:absolute;height:2px;background:rgba(255,255,255,.07);left:0;width:100%}
+
+        /* Not maintained badges (globe cities) */
+        .nm-badge{
+            display:inline-block;
+            margin-left:7px;
+            padding:2px 7px;
+            border-radius:99px;
+            background:#e0533e26;
+            border:1px solid #e0533e66;
+            color:#ff8d7a;
+            font-size:9px;
+            font-weight:700;
+            letter-spacing:.4px;
+        }
+        .nm-card{margin:7px 0 0}
+    </style>
     </head>
     <body>
         <!-- SVG icon sprite -->
@@ -1056,7 +1279,7 @@
                                 <svg class="icon">
                                     <use href="#i-pin"/>
                                 </svg>
-                                <span id="hover-text"></span>
+                                <span id="hover-text"></span><span class="nm-badge">Not maintained</span>
                             </div>
                             <div class="globe-place-card" id="globe-place-card">
                                 <img id="place-photo" alt="">
@@ -1068,6 +1291,7 @@
                                         <span id="place-name"></span>
                                     </strong>
                                     <p id="place-description"></p>
+                                    <span class="nm-badge nm-card">Not maintained</span>
                                 </div>
                             </div>
                             <div class="globe-controls" id="globe-controls">
@@ -1102,6 +1326,68 @@
                         </div>
                     </div>
                     <div style="position:absolute;inset:0;border:1px solid #ffffff0a;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 #ffffff12"></div>
+                </div>
+                <!-- ==================== KRILLION CARD ==================== -->
+                <div class="k-card" id="k-card">
+                    <!-- official sky+sea art: sun, clouds, boat, sea, waves -->
+                    <img class="k-bg" src="https://krillion.io/gen/optimized/v1/bg-sky.webp" alt="">
+
+                    <div class="k-title-block">
+                        <h1 class="k-title"><span>K</span><span>R</span><span>I</span><span>L</span><span>L</span><span>I</span><span>O</span><span>N</span></h1>
+                        <div class="k-subtitle">THE DAILY DIVE</div>
+                        <div class="k-tagline">7 prompts &middot; 25 seconds each &middot; rarer answers sink deeper</div>
+                    </div>
+
+                    <!-- sea life, in the dark water at the bottom of the art -->
+                    <div class="k-fish f1">
+                        <svg viewBox="0 0 40 18"><g class="tail"><polygon points="30,2 40,9 30,16" fill="#7fd0e8"/></g><ellipse cx="16" cy="9" rx="14" ry="6" fill="#7fd0e8"/><circle cx="8" cy="7" r="1.6" fill="#0c2038"/></svg>
+                    </div>
+                    <div class="k-fish f2">
+                        <svg viewBox="0 0 40 18"><g class="tail"><polygon points="30,2 40,9 30,16" fill="#f4a259"/></g><ellipse cx="16" cy="9" rx="14" ry="6" fill="#f4a259"/><circle cx="8" cy="7" r="1.6" fill="#0c2038"/></svg>
+                    </div>
+                    <div class="k-fish f3">
+                        <svg viewBox="0 0 40 18"><g class="tail"><polygon points="30,2 40,9 30,16" fill="#b48ee0"/></g><ellipse cx="16" cy="9" rx="14" ry="6" fill="#b48ee0"/><circle cx="8" cy="7" r="1.6" fill="#0c2038"/></svg>
+                    </div>
+
+                    <div class="k-krill">
+                        <svg viewBox="0 0 56 56">
+                            <g stroke="#e0354f" stroke-width="2.5" fill="none" stroke-linecap="round">
+                                <path d="M28 14 C18 14, 12 22, 14 30 C16 38, 24 42, 32 40"/>
+                                <path d="M32 40 C38 40, 44 36, 44 30"/>
+                                <path d="M30 12 C26 6, 20 4, 14 6"/>
+                                <path d="M32 12 C34 5, 40 3, 46 6"/>
+                            </g>
+                            <path d="M30 16 C22 16, 16 22, 18 29 C20 35, 27 38, 33 36 C28 34, 25 30, 26 25 C27 20, 28 18, 30 16 Z" fill="#e0354f"/>
+                            <path d="M33 36 C38 35, 42 32, 42 27 L45 30 C44 35, 39 39, 33 40 Z" fill="#e0354f"/>
+                            <circle cx="23" cy="24" r="2" fill="#7a0f1e"/>
+                        </svg>
+                    </div>
+
+                    <i class="k-bubble" style="left:14%;top:88%;width:8px;height:8px"></i>
+                    <i class="k-bubble" style="left:52%;top:92%;width:6px;height:6px;animation-delay:1.4s"></i>
+                    <i class="k-bubble" style="left:84%;top:90%;width:9px;height:9px;animation-delay:2.6s"></i>
+
+                    <div class="k-gamemodes" id="k-gamemodes">
+                        <span class="tri"></span><span>GAMEMODES</span>
+                    </div>
+
+                    <div class="k-modes-panel" id="k-modes-panel">
+                        <div class="hp-title">GAMEMODES</div>
+                        <div class="k-mode-opt sel" data-mode="normal">
+                            <span class="n">&gt;</span><span class="nm">NORMAL</span><span class="ds">The classic daily dive</span>
+                        </div>
+                        <div class="k-mode-opt" data-mode="party">
+                            <span class="n">&gt;</span><span class="nm">PARTY</span><span class="ds">somehow you have friends...</span>
+                        </div>
+                    </div>
+
+                    <button class="k-begin" id="k-begin" type="button">
+                        <span class="btri"></span>BEGIN DESCENT<span class="btri"></span>
+                    </button>
+
+                    <div class="k-vignette"></div>
+                    <div class="k-crt"></div>
+                    <div class="k-glitchlines" id="k-glitchlines"></div>
                 </div>
                 <p id="launch-line" style="padding:0 22px;font-size:11px;color:#ffffff61">Launches: 0</p>
             </section>
@@ -1402,49 +1688,37 @@
                 ;
 
                 function buildLowPolyEarth() {
-                    const geo = new THREE.IcosahedronGeometry(1,GLOBE_STYLE.detail);
-                    // non-indexed, ~1,280 chunky triangles
-                    const pos = geo.attributes.position
-                      , colors = new Float32Array(pos.count * 3)
-                      , c = new THREE.Color()
-                      , cen = new THREE.Vector3()
-                      , tmp = new THREE.Vector3();
-                    for (let t = 0; t < pos.count / 3; t++) {
-                        cen.set(0, 0, 0);
-                        for (let k = 0; k < 3; k++) {
-                            tmp.fromBufferAttribute(pos, t * 3 + k);
-                            cen.add(tmp);
-                        }
-                        cen.normalize();
-                        const [lat,lon] = vectorToLatLon(cen)
-                          , kind = landAt(lat, lon)
-                          , r = rand(t)
-                          , r2 = rand(t + 9999);
-                        if (!kind) {
-                            // ocean: a few stepped blues
-                            c.setHSL(.555 + r2 * .012, .58, .27 + r * .075);
-                        } else if (kind === "ice" || Math.abs(lat) > 74) {
-                            c.setHSL(.55, .25, .86 + r * .09);
-                        } else if (isDesert(lat, lon)) {
-                            c.setHSL(.115 + r2 * .02, .5, .55 + r * .09);
-                        } else if (Math.abs(lat) > 58) {
-                            c.setHSL(.26 + r2 * .03, .22, .5 + r * .09);
-                        } else if (Math.abs(lat) < 12) {
-                            c.setHSL(.34 + r2 * .03, .46, .3 + r * .08);
-                        } else {
-                            c.setHSL(.25 + r2 * .07, .42, .36 + r * .1);
-                        }
-                        for (let k = 0; k < 3; k++) {
-                            colors[(t * 3 + k) * 3] = c.r;
-                            colors[(t * 3 + k) * 3 + 1] = c.g;
-                            colors[(t * 3 + k) * 3 + 2] = c.b;
-                        }
-                    }
-                    geo.setAttribute("color", new THREE.BufferAttribute(colors,3));
-                    return new THREE.Mesh(geo,new THREE.MeshLambertMaterial({
-                        vertexColors: true,
-                        flatShading: true
-                    }));
+                    // Real-texture Earth (kept under the old name so the rest
+                    // of the pipeline - pins, raycast, focus - is untouched).
+                    const loader = new THREE.TextureLoader();
+                    loader.setCrossOrigin("anonymous");
+                    const group = new THREE.Group();
+                    const material = new THREE.MeshPhongMaterial({
+                        color: 0xffffff,
+                        shininess: 14,
+                        specular: new THREE.Color(0x2a2a2a)
+                    });
+                    const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), material);
+                    group.add(mesh);
+                    const TEX = "https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-blue-marble.jpg";
+                    const BUMP = "https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-topology.png";
+                    const SPEC = "https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/earth-water.png";
+                    loader.load(TEX, t => {
+                        t.colorSpace = THREE.SRGBColorSpace;
+                        t.anisotropy = 8;
+                        material.map = t;
+                        material.needsUpdate = true;
+                    });
+                    loader.load(BUMP, t => {
+                        material.bumpMap = t;
+                        material.bumpScale = 0.035;
+                        material.needsUpdate = true;
+                    });
+                    loader.load(SPEC, t => {
+                        material.specularMap = t;
+                        material.needsUpdate = true;
+                    });
+                    return group;
                 }
 
                 function makePin(map, index) {
@@ -1721,7 +1995,7 @@
                     mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
                     raycaster.setFromCamera(mouse, camera);
                     // include the globe itself so pins on the far side can't be hit through it
-                    const hits = raycaster.intersectObjects([earthMesh, ...pinHits], false);
+                    const hits = raycaster.intersectObjects([earthMesh, ...pinHits], true);
                     const first = hits[0];
                     if (first && first.object.userData.pinIndex !== undefined) {
                         const group = first.object.parent
@@ -1815,6 +2089,66 @@
                 ));
             }
             )();
+        </script>
+        <script>
+            // ==================== KRILLION CARD ====================
+            (function(){
+                var KRILLION_URLS = {
+                    normal: "https://krillion.io",
+                    party:  "https://krillion.io/party#arbor"
+                };
+                var krillMode = "normal";
+
+                // BEGIN DESCENT -> open a new tab for the selected gamemode
+                document.getElementById("k-begin").addEventListener("click", function(e){
+                    e.stopPropagation();
+                    var url = KRILLION_URLS[krillMode] || KRILLION_URLS.normal;
+                    var tab = window.open(url, "_blank");
+                    if (tab) { try { tab.opener = null; } catch(err){} }
+                });
+
+                // GAMEMODES expand / collapse + selection
+                var gm = document.getElementById("k-gamemodes");
+                var panel = document.getElementById("k-modes-panel");
+                gm.addEventListener("click", function(e){
+                    e.stopPropagation();
+                    panel.classList.toggle("show");
+                    gm.classList.toggle("open");
+                });
+                panel.addEventListener("click", function(e){ e.stopPropagation(); });
+                document.querySelectorAll(".k-mode-opt").forEach(function(opt){
+                    opt.addEventListener("click", function(){
+                        krillMode = opt.dataset.mode;
+                        document.querySelectorAll(".k-mode-opt").forEach(function(o){
+                            o.classList.toggle("sel", o === opt);
+                        });
+                    });
+                });
+                // clicking elsewhere closes the panel
+                document.addEventListener("pointerdown", function(e){
+                    if (!panel.contains(e.target) && !gm.contains(e.target)) {
+                        panel.classList.remove("show");
+                        gm.classList.remove("open");
+                    }
+                });
+
+                // Randomized CRT glitch lines
+                var gl = document.getElementById("k-glitchlines");
+                function spawnGlitch(){
+                    gl.innerHTML = "";
+                    var n = 2 + Math.floor(Math.random()*3);
+                    for (var i = 0; i < n; i++) {
+                        var d = document.createElement("i");
+                        d.className = "gline";
+                        d.style.top = (Math.random()*100) + "%";
+                        d.style.transform = "translateX(" + (Math.floor(Math.random()*7)-3) + "px)";
+                        gl.appendChild(d);
+                    }
+                    setTimeout(function(){ gl.innerHTML = ""; }, 90);
+                    setTimeout(spawnGlitch, 1800 + Math.random()*3200);
+                }
+                spawnGlitch();
+            })();
         </script>
     </body>
 </html>
