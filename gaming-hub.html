@@ -974,7 +974,9 @@
         .k-card{
             position:relative;
             width:100%;
-            min-width:760px;  
+            max-width:760px;  
+          scale: 0.75;
+          transform-origin: top left;
           max-height: 360px; /* smaller card */
             aspect-ratio:467/528;            /* matches the bg art */
             overflow:hidden;
@@ -1327,6 +1329,9 @@
                     </div>
                     <div style="position:absolute;inset:0;border:1px solid #ffffff0a;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 #ffffff12"></div>
                 </div>
+
+
+                     <p id="launch-line" style="padding:0 22px;font-size:11px;color:#ffffff61; margin-top: -5px; margin-bottom: 5px;">Launches: 0</p>
                 <!-- ==================== KRILLION CARD ==================== -->
                 <div class="k-card" id="k-card">
                     <!-- official sky+sea art: sun, clouds, boat, sea, waves -->
@@ -1389,7 +1394,7 @@
                     <div class="k-crt"></div>
                     <div class="k-glitchlines" id="k-glitchlines"></div>
                 </div>
-                <p id="launch-line" style="padding:0 22px;font-size:11px;color:#ffffff61">Launches: 0</p>
+         
             </section>
             <section class="col col-middle" aria-label="Game modes">
                 <div style="height:56px"></div>
