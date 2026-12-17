@@ -1,10 +1,10 @@
 // ==UserScript==
-// @name         [2.3] • Arbor 𝖀𝓛𝓣ℛ𝓐!
+// @name         [2.4] • Arbor 𝖀𝓛𝓣ℛ𝓐!
 // @author       Brune, LLMs
 // @description  Modified & Exuberant Arbor!
 
 // @namespace    brungle.pages.dev
-// @version      2.3
+// @version      2.4
 
 // @updateURL    https://raw.githubusercontent.com/BruneCoding/ArborUltra/main/arbor-ultra.user.js
 // @downloadURL  https://raw.githubusercontent.com/BruneCoding/ArborUltra/main/arbor-ultra.user.js
@@ -18,6 +18,7 @@
 // @match        https://x.com/*
 // @match        https://games.poki.com/*
 // @match        https://*.gdn.poki.com/*
+// @match        https://brunecoding.github.io/WillsDomain/newindex.html
 
 
 
@@ -55,12 +56,24 @@
 // ==/UserScript==
 
 // This ScriptSet, from vBT2.0 onwards, uses AI assisted programming to strategically develop. As a result, it has now been switched to Adjourned MIT ( AI inclusion program ).
-// @ElementZero on Discord has rated this program to be 68.4% human coded ( via lines of code )
+// @ElementZero on Discord has rated this program:
+// 73.5% Oct 23
+// 68.4% Nov 3
+// 63.9% Nov 1
+// human coded ( via lines of code )
+// *does not include pages, such as gaming-hub, check github for those ratings*
 
 // Thank you to our Beta Testers:
 // ▶ Gl1tch_gg
 // ▶ MinesBuster2010
 // ▶ Pittab
+// ▶ ElementZero
+
+// Arbor 𝖀𝓛𝓣ℛ𝓐 ❤️ Will's Domain
+//          PARTNERED
+// Affiliate links:
+// https://brunecoding.github.io/WillsDomain/newindex.html <-- Arbor Tuned!
+// https://nova-9e5.pages.dev/ <-- Official Site!
 
 // Hello Arbor Members!
 // ▶ Gl1tch_gg
@@ -74,12 +87,14 @@
 // ▶ axelswaifu
 // ▶ TomH
 // ▶ CharlieO
+// ▶ willdareal
+// ▶ ElementZero
 
 // If any issues follow, please contact me :D
 // brunegamingyt@gmail.com
 
-// Version Information [BETA TEST]
-let version_no = '2.3'
+// Version Information [ALPHA]
+let version_no = '2.4'
 
 
 
@@ -638,31 +653,6 @@ color: black !important;
         }
 
 
-.login-overflow-wrapper {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    position: relative;
-    overflow: hidden;
-    background:
-        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,215,0,0.06) 0%, transparent 60%),
-        radial-gradient(ellipse 50% 40% at 80% 100%, rgba(255,215,0,0.03) 0%, transparent 50%),
-        #0a0a0a !important;
-}
-
-.login-overflow-wrapper::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-    pointer-events: none;
-    /* up the fulham */
-    z-index: 0;
-}
-
-
 .mis-cal .mis-cal-day td {
     display: flex !important;
     flex-direction: column !important;
@@ -733,26 +723,6 @@ min-width: 0px !important; max-height: 1000px !important
 }
 
 
-
-.login-overflow-wrapper::after {
-    content: "";
-    position: absolute;
-    width: 500px;
-    height: 500px;
-    top: -120px;
-    right: -100px;
-    background: radial-gradient(circle, rgba(255,215,0,0.08) 0%, transparent 70%);
-    border-radius: 50%;
-    animation: loginOrbFloat 8s ease-in-out infinite alternate;
-    pointer-events: none;
-    z-index: 0;
-}
-
-@keyframes loginOrbFloat {
-    0%   { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(-40px, 30px) scale(1.15); }
-}
-
 .x-border-box, .x-border-box * {
     color: #ffd700d4 !important;
 }
@@ -791,485 +761,6 @@ min-width: 0px !important; max-height: 1000px !important
 .x-datepicker-column-header-inner,
 .x-datepicker-date {
     color: #595350 !important;
-}
-
-
-.login-container {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    max-width: 420px;
-    background: linear-gradient(160deg, rgba(22,22,22,0.92) 0%, rgba(10,10,10,0.96) 100%);
-    backdrop-filter: blur(40px) saturate(140%);
-    -webkit-backdrop-filter: blur(40px) saturate(140%);
-    border: 1px solid rgba(255,255,255,0.07);
-    border-radius: 24px;
-    box-shadow:
-        0 40px 100px rgba(0,0,0,0.55),
-        0 0 0 1px rgba(255,255,255,0.04) inset,
-        0 1px 0 rgba(255,255,255,0.06) inset;
-    padding: 40px 36px 32px;
-    animation: loginCardIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-    overflow: hidden;
-}
-
-.login-container::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 200%;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, #FFD700, transparent);
-    animation: loginEdgeShine 4s ease-in-out infinite;
-    z-index: 2;
-}
-
-@keyframes loginEdgeShine {
-    0%, 100% { left: -100%; }
-    50%      { left: 100%; }
-}
-
-.login-container::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 10%;
-    right: 10%;
-    height: 120px;
-    background: radial-gradient(ellipse at 50% 0%, rgba(255,215,0,0.07) 0%, transparent 70%);
-    pointer-events: none;
-    z-index: 0;
-}
-
-@keyframes loginCardIn {
-    0%   { opacity: 0; transform: translateY(30px) scale(0.97); }
-    100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-
-.login-container__header {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-    margin-bottom: 32px;
-    animation: loginFadeUp 0.55s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@keyframes loginFadeUp {
-    0%   { opacity: 0; transform: translateY(16px); }
-    100% { opacity: 1; transform: translateY(0); }
-}
-
-.login-container__school-logo {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 20px;
-}
-
-.login-container__school-logo img {
-    width: 72px;
-    height: auto;
-    border-radius: 14px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-.login-container__school-logo img:hover {
-    transform: scale(1.06) rotate(-1deg);
-    box-shadow: 0 12px 32px rgba(255,215,0,0.2);
-}
-
-.login-container__school-logo div {
-    font-size: 15px;
-    font-weight: 600;
-    color: #c6c5c3;
-    letter-spacing: 0.3px;
-    line-height: 1.3;
-}
-
-.login-container__title {
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 24px;
-    font-weight: 800;
-    margin: 0;
-    background: linear-gradient(90deg, #ffffff 0%, #FFD700 50%, #ffffff 100%);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: loginTitleShimmer 4s linear infinite;
-    filter: drop-shadow(0 2px 6px rgba(255,215,0,0.25));
-}
-
-@keyframes loginTitleShimmer {
-    to { background-position: -200% center; }
-}
-
-
-.login-container__center {
-    position: relative;
-    z-index: 1;
-    animation: loginFadeUp 0.55s 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.login-container__fields {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-bottom: 18px;
-}
-
-.textfield-container {
-    position: relative;
-}
-
-.textfield-input-wrapper {
-    position: relative;
-    border-radius: 12px;
-    overflow: hidden;
-    transition: transform 0.2s ease, box-shadow 0.3s ease;
-}
-
-.textfield-input-wrapper:hover {
-    transform: translateY(-1px);
-}
-
-.textfield-input-wrapper::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.08);
-    pointer-events: none;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    z-index: 2;
-}
-
-.textfield-input-wrapper:focus-within::before {
-    border-color: rgba(255,215,0,0.5);
-    box-shadow: 0 0 0 3px rgba(255,215,0,0.1), 0 4px 20px rgba(255,215,0,0.12);
-}
-
-
-.textfield-input-wrapper::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 20%;
-    bottom: 20%;
-    width: 3px;
-    border-radius: 0 3px 3px 0;
-    background: #FFD700;
-    transform: scaleY(0);
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    z-index: 3;
-    box-shadow: 0 0 12px rgba(255,215,0,0.5);
-}
-
-.textfield-input-wrapper:focus-within::after {
-    transform: scaleY(1);
-}
-
-.textfield-input.login-container__field {
-    width: 100%;
-    padding: 14px 16px;
-    background: rgba(255,255,255,0.04) !important;
-    border: none !important;
-    border-radius: 12px;
-    color: #eee !important;
-    font-size: 15px;
-    font-family: system-ui, -apple-system, sans-serif;
-    outline: none;
-    transition: background 0.3s ease;
-    box-shadow: none !important;
-}
-
-.textfield-input.login-container__field:hover {
-    background: rgba(255,255,255,0.06) !important;
-}
-
-.textfield-input.login-container__field:focus {
-    background: rgba(255,255,255,0.07) !important;
-}
-
-.textfield-input.login-container__field::placeholder {
-    color: rgba(255,255,255,0.3) !important;
-    font-weight: 400;
-    transition: color 0.2s ease;
-}
-
-.textfield-input.login-container__field:focus::placeholder {
-    color: rgba(255,255,255,0.18) !important;
-}
-
-
-.login-container__links-container {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 22px;
-}
-
-.login-container__links-container .keyboard-focusable-button-wrapper {
-    background: transparent !important;
-    border: none !important;
-    border-radius: 6px !important;
-    padding: 4px 2px !important;
-    cursor: pointer;
-    transition: background 0.2s ease;
-}
-
-.login-container__links-container .keyboard-focusable-button-wrapper:hover {
-    background: rgba(255,215,0,0.06) !important;
-}
-
-.login-container__link {
-    font-size: 13px;
-    font-weight: 500;
-    color: rgba(255,255,255,0.45) !important;
-    transition: color 0.25s ease;
-    text-decoration: none;
-}
-
-.login-container__links-container .keyboard-focusable-button-wrapper:hover .login-container__link {
-    color: #FFD700 !important;
-}
-
-
-.login-submit-button-wrapper {
-    animation: loginFadeUp 0.55s 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.login-submit-button {
-    width: 100%;
-    height: 48px;
-    border: none !important;
-    border-radius: 12px !important;
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.25s ease, box-shadow 0.35s ease !important;
-}
-
-.login-submit-button .btn-content {
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, #FFD700 0%, #FFC300 50%, #E6B800 100%) !important;
-    border-radius: 12px;
-    position: relative;
-    z-index: 1;
-    transition: filter 0.3s ease, transform 0.25s ease;
-}
-
-.login-submit-button:hover .btn-content {
-    filter: brightness(1.08);
-    transform: scale(1.01);
-}
-
-.login-submit-button:hover {
-    transform: translateY(-2px) !important;
-    box-shadow:
-        0 8px 30px rgba(255,215,0,0.35),
-        0 0 60px rgba(255,215,0,0.1) !important;
-}
-
-.login-submit-button:active {
-    transform: translateY(0) scale(0.985) !important;
-    box-shadow: 0 2px 10px rgba(255,215,0,0.2) !important;
-}
-
-.login-submit-button .btn-label {
-    font-size: 16px !important;
-    font-weight: 700 !important;
-    color: #0a0a0a !important;
-    letter-spacing: 0.3px;
-    text-shadow: none !important;
-}
-
-
-.login-submit-button .btn-content::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 60%;
-    height: 100%;
-    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.35), transparent);
-    transform: skewX(-20deg);
-    transition: none;
-    z-index: 2;
-    pointer-events: none;
-}
-
-.login-submit-button:hover .btn-content::after {
-    animation: btnShimmer 0.8s ease forwards;
-}
-
-@keyframes btnShimmer {
-    0%   { left: -100%; }
-    100% { left: 150%; }
-}
-
-
-.login-help {
-    text-align: center;
-    margin-top: 20px;
-    font-size: 13px;
-    color: rgba(255,255,255,0.3);
-    line-height: 1.5;
-    animation: loginFadeUp 0.55s 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.login-help a {
-    color: rgba(255,255,255,0.5) !important;
-    text-decoration: none;
-    transition: color 0.2s ease;
-    cursor: pointer;
-}
-
-.login-help a:hover {
-    color: #FFD700 !important;
-}
-
-.login-help .keyboard-focusable-link-wrapper {
-    background: transparent !important;
-    border: none !important;
-    border-radius: 4px;
-    padding: 2px 4px;
-    transition: background 0.2s ease;
-}
-
-.login-help .keyboard-focusable-link-wrapper:hover {
-    background: rgba(255,215,0,0.06) !important;
-}
-
-
-.login-container__footer {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-    margin-top: 28px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(255,255,255,0.05);
-    animation: loginFadeUp 0.55s 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.login-container__footer .keyboard-focusable-link-wrapper {
-    background: transparent !important;
-    border: none !important;
-    border-radius: 8px;
-    padding: 6px 10px;
-    display: inline-flex;
-    transition: background 0.2s ease;
-    cursor: pointer;
-}
-
-.login-container__footer .keyboard-focusable-link-wrapper:hover {
-    background: rgba(255,255,255,0.04) !important;
-}
-
-.login-arbor-logo {
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    font-size: 12px;
-    color: rgba(255,255,255,0.25) !important;
-    font-weight: 500;
-    letter-spacing: 0.3px;
-    transition: color 0.25s ease;
-}
-
-.login-container__footer .keyboard-focusable-link-wrapper:hover .login-arbor-logo {
-    color: rgba(255,255,255,0.45) !important;
-}
-
-.login-arbor-logo img {
-    height: 18px;
-    width: auto;
-    opacity: 0.4;
-    filter: grayscale(1) brightness(2);
-    transition: opacity 0.3s ease, filter 0.3s ease;
-}
-
-.login-container__footer .keyboard-focusable-link-wrapper:hover .login-arbor-logo img {
-    opacity: 0.65;
-    filter: grayscale(0.5) brightness(1.5);
-}
-
-
-.login-container .keyboard-focusable-button-wrapper:focus-visible {
-    outline: 2px solid rgba(255,215,0,0.5) !important;
-    outline-offset: 2px;
-    border-radius: 6px !important;
-}
-
-.login-container .keyboard-focusable-link-wrapper:focus-visible {
-    outline: 2px solid rgba(255,215,0,0.5) !important;
-    outline-offset: 2px;
-    border-radius: 4px;
-}
-
-.textfield-input.login-container__field:focus-visible {
-    outline: none !important;
-}
-
-
-@media (max-width: 480px) {
-    .login-container {
-        padding: 32px 24px 24px;
-        border-radius: 20px;
-        margin: 12px;
-    }
-
-    .login-container__title {
-        font-size: 20px;
-    }
-
-    .login-container__links-container {
-        flex-direction: column;
-        gap: 6px;
-        align-items: flex-start;
-    }
-
-    .login-container__school-logo img {
-        width: 60px;
-    }
-}
-
-
-@media (prefers-reduced-motion: reduce) {
-    .login-container,
-    .login-container__header,
-    .login-container__center,
-    .login-submit-button-wrapper,
-    .login-help,
-    .login-container__footer {
-        animation: none !important;
-        opacity: 1 !important;
-        transform: none !important;
-    }
-
-    .login-container::before {
-        animation: none !important;
-    }
-
-    .login-overflow-wrapper::after {
-        animation: none !important;
-    }
-
-    .login-container__title {
-        animation: none !important;
-        background-position: 0% center !important;
-    }
-
-    .login-submit-button:hover .btn-content::after {
-        animation: none !important;
-    }
 }
 
         .like-btn {
@@ -3404,10 +2895,6 @@ border-color: #ab9401 !important;
 
     document.head.appendChild(style);
 
-    /****************************************************************
-     * STATUS
-     ****************************************************************/
-
     function status(message, timeout = 2500) {
 
         let el = document.querySelector('.gc-status');
@@ -4449,7 +3936,7 @@ cell.querySelectorAll('a').forEach(a => {
                 return false;
             };
 
-   
+
             if (scrollToCalendar()) return;
 
             const observer = new MutationObserver(() => {
@@ -4482,7 +3969,7 @@ cell.querySelectorAll('a').forEach(a => {
             row.appendChild(cell);
         }
 
-   
+
         for (const dayElement of dayElements) {
 
             const columnIndex =
@@ -4502,7 +3989,7 @@ cell.querySelectorAll('a').forEach(a => {
                 continue;
             }
 
-          
+
             const dayEvents =
                 googleEvents.filter(
                     event =>
@@ -4516,7 +4003,7 @@ cell.querySelectorAll('a').forEach(a => {
                 continue;
             }
 
-      
+
             const label =
                 document.createElement('div');
 
@@ -5015,7 +4502,7 @@ cell.querySelectorAll('a').forEach(a => {
 
     function start() {
 
- 
+
 
         fetchCalendar();
 
@@ -7113,7 +6600,11 @@ function widgetSys() {
   //     narrow (zoomed in / small window) the right edge is clipped and
   //     faded out instead.
   // =================================================================
+
+
+
   function initOverflowFade(root) {
+      /*
     const row = root.querySelector('#aw-row');
     if (!row) return;
 
@@ -7147,7 +6638,10 @@ function widgetSys() {
       ro.observe(row);
       ro.observe(root);
     }
+    */
   }
+
+
 
   // =================================================================
   // 9. RANGE DROPDOWN (choice is saved and restored next visit)
@@ -7410,17 +6904,6 @@ function widgetSys() {
     updatePicture(mouseX, mouseY);
   }
 
-  // =================================================================
-  // 10b. PROFILE PICTURE: subtle 3D tilt toward the cursor, lift + shading
-  //      Runs inside the same rAF as the card glow.
-  //      - ambient glow is dimmed right down (PIC.GLOW_STRENGTH)
-  //      - border ring is unchanged
-  //      - NEW: shadow system on top of the picture. The side tilting away from
-  //        the viewer darkens (a gradient across the face + a soft edge vignette),
-  //        and the drop shadow underneath shifts opposite the tilt, so the
-  //        rotation reads as real depth.
-  //      Tune with PIC below.
-  // =================================================================
   const PIC = {
     SELECTOR: '.info-panel-picture',
     MAX_TILT_DEG: 18,     // maximum rotation
@@ -9598,7 +9081,7 @@ function leaveGames() {
 
 const SOCIAL_SOURCES = {
    arbor: "https://ray.githubusercontent.com/BruneCoding/Ray-Browser/Codebase/index.html",
-    nova: "https://brunecoding.github.io/WillsDomain/index.html"
+    nova: "https://brunecoding.github.io/WillsDomain/newindex.html"
 };
 
 function getChatProvider() {
@@ -9606,7 +9089,7 @@ function getChatProvider() {
         console.log("will adamson aint letting me properly use nova, so wait till Arbor Pages!")
         localStorage.setItem("chatProvider","arbor");
     if (saved === "arbor" || saved === "nova" || saved === "other") {
-        window.location.href="https://brunecoding.github.io/WillsDomain/index.html"
+        window.location.href= SOCIAL_SOURCES.nova;
         return saved
 
     };
@@ -18812,6 +18295,942 @@ initialiseArborUltraUser();
 
 
 
+
+
+
+
+
+function ultraLogin() {
+    'use strict';
+
+    if (document.getElementById("ultra-login-style")) return;
+
+    const style = document.createElement("style");
+    style.id = "ultra-login-style";
+    style.textContent = `
+.login-overflow-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse 70% 55% at 50% 0%, rgba(84,148,65,.07), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 85% 100%, rgba(247,148,35,.035), transparent 65%),
+        #08090a !important;
+}
+
+.login-overflow-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.ultra-cubes {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    perspective: 1100px;
+    filter: url(#ultra-liquid-glass);
+    opacity: .2;
+}
+
+.ultra-cube {
+    position: absolute;
+    left: var(--cube-x);
+    top: var(--cube-y);
+    width: var(--cube-size);
+    height: var(--cube-size);
+    transform: translate(-50%, -50%);
+    transform-style: preserve-3d;
+    animation: ultraCubeFloat var(--cube-float) ease-in-out infinite alternate;
+    animation-delay: var(--cube-delay);
+}
+
+.ultra-cube-inner {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    animation: ultraCubeRotate var(--cube-rotation) linear infinite;
+    animation-delay: var(--cube-delay);
+}
+
+.ultra-cube-face {
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--cube-colour);
+    background: var(--cube-fill);
+    box-shadow: inset 0 0 22px var(--cube-glow);
+    backface-visibility: visible;
+}
+
+.ultra-cube-face:nth-child(1) { transform: translateZ(calc(var(--cube-size) / 2)); }
+.ultra-cube-face:nth-child(2) { transform: rotateY(180deg) translateZ(calc(var(--cube-size) / 2)); }
+.ultra-cube-face:nth-child(3) { transform: rotateY(90deg) translateZ(calc(var(--cube-size) / 2)); }
+.ultra-cube-face:nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--cube-size) / 2)); }
+.ultra-cube-face:nth-child(5) { transform: rotateX(90deg) translateZ(calc(var(--cube-size) / 2)); }
+.ultra-cube-face:nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--cube-size) / 2)); }
+
+@keyframes ultraCubeRotate {
+    from { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+    to { transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg); }
+}
+
+@keyframes ultraCubeFloat {
+    from { translate: 0 -22px; }
+    to { translate: 0 22px; }
+}
+
+.login-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 400px;
+    padding: 2.4rem 2.4rem 2rem;
+    border-radius: 2.4rem;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(174deg, rgb(0 0 0 / 62%), rgba(17,17,20,.99)) !important;
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+    box-shadow:
+        inset 0 0 40px 20px rgba(52,52,60,.22),
+        inset 2px 2px 2px rgba(255,255,255,.035),
+        0 0 0 1px rgba(255,255,255,.075),
+        0 30px 70px rgba(0,0,0,.55);
+    transform: perspective(900px) rotateX(0deg) rotateY(0deg);
+    transition:
+        transform 850ms cubic-bezier(.16, 1, .3, 1),
+        box-shadow 850ms cubic-bezier(.16, 1, .3, 1);
+    will-change: transform;
+}
+
+.login-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        260px circle at var(--ultra-mx, 50%) var(--ultra-my, 30%),
+        rgba(255,215,0,.055),
+        transparent 70%
+    );
+    opacity: .55;
+    transition: opacity 700ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.login-container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    pointer-events: none;
+    border: 1px solid rgba(255,255,255,.035);
+}
+
+.ultra-grain {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: 2;
+    pointer-events: none;
+    background-repeat: repeat;
+    opacity: .018;
+    mix-blend-mode: overlay;
+    filter: saturate(1.2) contrast(1.2);
+}
+
+.login-container__header,
+.login-container__center,
+.login-container__footer {
+    position: relative;
+    z-index: 1;
+}
+
+.login-container__header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.login-container__school-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.login-container__school-logo img {
+    width: 68px;
+    height: 68px;
+    border-radius: 34px;
+    object-fit: cover;
+    overflow: visible;
+    border: none;
+    box-shadow: none;
+    transition: transform 450ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.login-container__school-logo img:hover {
+    transform: scale(1.045);
+}
+
+.login-container__school-logo div {
+    font-size: 10px;
+    font-weight: 600;
+    color: #8a8f98;
+    letter-spacing: .3px;
+    opacity: .5;
+}
+
+.login-container__title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    font-family: system-ui, -apple-system, sans-serif;
+    line-height: normal;
+    color: #f5f5f5;
+    letter-spacing: -.55px;
+}
+
+.ultra-title-arbor {
+    display: inline-block;
+    position: relative;
+    cursor: pointer;
+    background: linear-gradient(110deg, #549441 0%, #AED136 28%, #DBE12F 52%, #F79423 78%, #FFD700 100%);
+    background-size: 180% 180%;
+    background-position: 50% 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: background-position 600ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.ultra-title-arbor:hover {
+    background-position: 100% 50%;
+}
+
+.ultra-title-arbor.ultra-title-pop {
+    animation: ultraTitlePop 650ms cubic-bezier(.16, 1, .3, 1);
+}
+
+@keyframes ultraTitlePop {
+    0% { transform: scale(1); }
+    35% { transform: scale(1.16) rotate(-2deg); }
+    65% { transform: scale(.94) rotate(1deg); }
+    100% { transform: scale(1); }
+}
+
+.ultra-login-subtitle {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #8a8f98;
+    opacity: .65;
+    letter-spacing: .3px;
+}
+
+.login-container__fields {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.textfield-container {
+    position: relative;
+}
+
+.textfield-input-wrapper {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: rgba(255,255,255,.04);
+    box-shadow:
+        inset 0 0 40px 20px rgba(0,0,0,.14),
+        inset 2px 2px 2px rgba(255,255,255,.02),
+        0 0 0 1.5px rgba(255,255,255,.045);
+    transition: box-shadow 400ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.textfield-input-wrapper:focus-within {
+    box-shadow:
+        inset 0 0 40px 20px rgba(0,0,0,.14),
+        0 0 0 1.5px rgba(255,215,0,.42),
+        0 4px 22px rgba(255,215,0,.09);
+}
+
+.textfield-input.login-container__field {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 15px 60px 15px 18px;
+    background: transparent !important;
+    border: none !important;
+    outline: none;
+    box-shadow: none !important;
+    border-radius: 16px;
+    color: #f2f5fa !important;
+    font-size: var(--ultra-input-size, 14px) !important;
+    font-weight: 600;
+    font-family: system-ui, -apple-system, sans-serif;
+    white-space: nowrap;
+    text-overflow: clip;
+    transition: font-size 180ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.textfield-input.login-container__field::placeholder {
+    color: rgba(255,255,255,.32) !important;
+    font-weight: 500;
+}
+
+.textfield-input.login-container__field:focus::placeholder {
+    color: rgba(255,255,255,.18) !important;
+}
+
+.textfield-input.login-container__field:-webkit-autofill,
+.textfield-input.login-container__field:-webkit-autofill:hover,
+.textfield-input.login-container__field:-webkit-autofill:focus,
+.textfield-input.login-container__field:-webkit-autofill:active {
+    -webkit-text-fill-color: #f2f5fa !important;
+    caret-color: #f2f5fa !important;
+    -webkit-box-shadow: 0 0 0 1000px #171719 inset !important;
+    box-shadow: 0 0 0 1000px #171719 inset !important;
+    transition: background-color 999999s ease-out 0s;
+}
+
+.textfield-input.login-container__field:-moz-autofill {
+    color: #f2f5fa !important;
+    box-shadow: 0 0 0 1000px #171719 inset !important;
+}
+
+.ultra-field-icon {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 18px;
+    background: #FFD700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-50%) scale(.84);
+    opacity: .9;
+    box-shadow: 0 4px 12px rgba(255,215,0,.12);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.ultra-field-icon svg {
+    width: 16px;
+    height: 16px;
+    color: #171310;
+}
+
+.login-container__links-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    margin-bottom: 20px;
+}
+
+.login-container__links-container .keyboard-focusable-button-wrapper {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 6px !important;
+    padding: 4px 2px !important;
+    cursor: pointer;
+    transition: background 300ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.login-container__links-container .keyboard-focusable-button-wrapper:hover {
+    background: rgba(255,215,0,.06) !important;
+}
+
+.login-container__link {
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,255,255,.45) !important;
+    text-decoration: none;
+    transition: color 300ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.login-container__links-container .keyboard-focusable-button-wrapper:hover .login-container__link {
+    color: #FFD700 !important;
+}
+
+.login-submit-button {
+    width: 100%;
+    height: 48px;
+    border: none !important;
+    border-radius: 2rem !important;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    background: transparent !important;
+    box-shadow: 0 0 12px rgba(255,215,0,.13);
+    transition:
+        transform 600ms cubic-bezier(.16, 1, .3, 1),
+        box-shadow 600ms cubic-bezier(.16, 1, .3, 1) !important;
+}
+
+.login-submit-button .btn-content {
+    position: relative;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: #FFD700 !important;
+    border-radius: 2rem;
+    transition: filter 500ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.login-submit-button .btn-label {
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    color: #171510 !important;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    text-shadow: none !important;
+    transition: letter-spacing 500ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.login-submit-button:hover .btn-content {
+    filter: brightness(1.045);
+}
+
+.login-submit-button:hover {
+    transform: scale(1.012) !important;
+    box-shadow: 0 0 18px rgba(255,215,0,.2) !important;
+}
+
+.login-submit-button:hover .btn-label {
+    letter-spacing: 1.1px;
+}
+
+.login-submit-button:active {
+    transform: scale(.975) !important;
+}
+
+.login-help {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 12px;
+    color: rgba(255,255,255,.3);
+}
+
+.login-help a {
+    color: rgba(255,255,255,.5) !important;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 300ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.login-help a:hover {
+    color: #FFD700 !important;
+}
+
+.login-help .keyboard-focusable-link-wrapper {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 4px;
+    padding: 2px 4px;
+}
+
+.login-help .keyboard-focusable-link-wrapper:hover {
+    background: rgba(255,215,0,.06) !important;
+}
+
+.login-container__footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,.05);
+}
+
+.login-container__footer .keyboard-focusable-link-wrapper {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 8px;
+    padding: 6px 10px;
+    display: inline-flex;
+    transition: background 300ms cubic-bezier(.16, 1, .3, 1);
+    cursor: pointer;
+}
+
+.login-container__footer .keyboard-focusable-link-wrapper:hover {
+    background: rgba(255,255,255,.04) !important;
+}
+
+.login-arbor-logo {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12px;
+    color: rgba(255,255,255,.25) !important;
+    font-weight: 500;
+    letter-spacing: .3px;
+}
+
+.login-arbor-logo img {
+    height: 18px;
+    width: auto;
+    opacity: .4;
+    filter: grayscale(.5) brightness(1);
+    transition: opacity 400ms cubic-bezier(.16, 1, .3, 1),
+                filter 400ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.login-container__footer .keyboard-focusable-link-wrapper:hover .login-arbor-logo img {
+    opacity: .8;
+    filter: grayscale(.1) brightness(1);
+}
+
+.login-container .keyboard-focusable-button-wrapper:focus-visible,
+.login-container .keyboard-focusable-link-wrapper:focus-visible {
+    outline: 2px solid rgba(255,215,0,.5) !important;
+    outline-offset: 2px;
+}
+
+.ultra-account {
+    position: absolute;
+    z-index: 4;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 5px 11px 5px 5px;
+    border: 1px solid rgba(255,255,255,.045);
+    border-radius: 30px;
+    background: rgba(15,16,17,.38);
+    opacity: .2;
+    cursor: default;
+    transition:
+        opacity 650ms cubic-bezier(.16, 1, .3, 1),
+        background 650ms cubic-bezier(.16, 1, .3, 1),
+        border-color 650ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.ultra-account:hover {
+    opacity: .92;
+    background: rgba(20,21,22,.82);
+    border-color: rgba(255,255,255,.12);
+}
+
+.ultra-account img {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(255,255,255,.12);
+}
+
+.ultra-account span {
+    color: rgba(255,255,255,.78);
+    font: 600 10px system-ui, sans-serif;
+    letter-spacing: .1px;
+}
+
+.ultra-ai-credit {
+    position: absolute;
+    z-index: 4;
+    left: 15px;
+    bottom: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: .35;
+    font: 400 8.5px system-ui, sans-serif;
+    color: rgba(255,255,255,.7);
+    pointer-events: none;
+}
+
+@media (max-width: 480px) {
+    .login-container {
+        padding: 1.8rem 1.6rem 1.5rem;
+        border-radius: 1.8rem;
+    }
+
+    .login-container__title {
+        font-size: 19px;
+    }
+
+    .login-container__links-container {
+        flex-direction: column;
+        gap: 6px;
+        align-items: flex-start;
+    }
+
+    .login-container__school-logo img {
+        width: 58px;
+        height: 58px;
+        border-radius: 29px;
+    }
+
+    .ultra-ai-credit {
+        left: 10px;
+        bottom: 9px;
+    }
+
+    .ultra-account {
+        bottom: 35px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ultra-cube,
+    .ultra-cube-inner {
+        animation: none !important;
+    }
+
+    .login-container,
+    .ultra-title-arbor,
+    .ultra-account {
+        transition-duration: .01ms !important;
+    }
+}
+`;
+    document.head.appendChild(style);
+
+    let tries = 0;
+    const wait = setInterval(() => {
+        const container = document.querySelector(".login-container");
+
+        if (!container) {
+            if (++tries > 400) clearInterval(wait);
+            return;
+        }
+
+        clearInterval(wait);
+        startUltraLogin(container);
+    }, 50);
+}
+
+function startUltraLogin(container) {
+    if (container.dataset.ultraInitialized === "true") return;
+    container.dataset.ultraInitialized = "true";
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const host = document.querySelector(".login-overflow-wrapper") || document.body;
+
+    const svgFilters = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svgFilters.setAttribute("aria-hidden", "true");
+    svgFilters.style.cssText = "position:absolute;width:0;height:0;pointer-events:none;";
+    svgFilters.innerHTML = `
+        <filter id="ultra-liquid-glass" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="8" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+    `;
+    host.appendChild(svgFilters);
+
+    const cubeLayer = document.createElement("div");
+    cubeLayer.className = "ultra-cubes";
+
+    const cubeColours = [
+        { colour: "#549441", fill: "rgba(84,148,65,.09)", glow: "rgba(84,148,65,.12)" },
+        { colour: "#F79423", fill: "rgba(247,148,35,.07)", glow: "rgba(247,148,35,.1)" },
+        { colour: "#DBE12F", fill: "rgba(219,225,47,.07)", glow: "rgba(219,225,47,.1)" },
+        { colour: "#AED136", fill: "rgba(174,209,54,.07)", glow: "rgba(174,209,54,.1)" },
+        { colour: "#FFD700", fill: "rgba(255,215,0,.06)", glow: "rgba(255,215,0,.1)" },
+        { colour: "#549441", fill: "rgba(84,148,65,.06)", glow: "rgba(84,148,65,.1)" },
+        { colour: "#F79423", fill: "rgba(247,148,35,.06)", glow: "rgba(247,148,35,.1)" }
+    ];
+
+    const cubePositions = [
+        { x: "12%", y: "18%", size: "42px", float: "9s", rotation: "28s" },
+        { x: "78%", y: "15%", size: "64px", float: "12s", rotation: "35s" },
+        { x: "88%", y: "67%", size: "34px", float: "8s", rotation: "24s" },
+        { x: "18%", y: "72%", size: "58px", float: "13s", rotation: "38s" },
+        { x: "48%", y: "8%", size: "26px", float: "10s", rotation: "30s" },
+        { x: "56%", y: "83%", size: "44px", float: "11s", rotation: "32s" },
+        { x: "5%", y: "45%", size: "30px", float: "9s", rotation: "26s" },
+        { x: "94%", y: "38%", size: "48px", float: "14s", rotation: "40s" }
+    ];
+
+    cubePositions.forEach((position, index) => {
+        const colour = cubeColours[index % cubeColours.length];
+        const cube = document.createElement("div");
+        cube.className = "ultra-cube";
+        cube.style.cssText = `
+            --cube-x:${position.x};
+            --cube-y:${position.y};
+            --cube-size:${position.size};
+            --cube-float:${position.float};
+            --cube-rotation:${position.rotation};
+            --cube-delay:-${index * 1.7}s;
+            --cube-colour:${colour.colour};
+            --cube-fill:${colour.fill};
+            --cube-glow:${colour.glow};
+        `;
+
+        const inner = document.createElement("div");
+        inner.className = "ultra-cube-inner";
+
+        for (let i = 0; i < 6; i++) {
+            const face = document.createElement("div");
+            face.className = "ultra-cube-face";
+            inner.appendChild(face);
+        }
+
+        cube.appendChild(inner);
+        cubeLayer.appendChild(cube);
+    });
+
+    host.prepend(cubeLayer);
+
+    const grain = document.createElement("div");
+    grain.className = "ultra-grain";
+    container.appendChild(grain);
+
+    const grainFallback = `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
+
+    GM_xmlhttpRequest({
+        method: "GET",
+        url: "https://raw.githubusercontent.com/BruneCoding/ArborUltra/main/GrainyTexture.jpg",
+        responseType: "blob",
+        onload: response => {
+            if (response.status === 200 && response.response) {
+                grain.style.backgroundImage = `url(${URL.createObjectURL(response.response)})`;
+            } else {
+                grain.style.backgroundImage = grainFallback;
+            }
+        },
+        onerror: () => {
+            grain.style.backgroundImage = grainFallback;
+        }
+    });
+
+    const title = container.querySelector(".login-container__title");
+
+    if (title && !title.dataset.ultraTitleReady) {
+        title.dataset.ultraTitleReady = "true";
+        title.innerHTML = `Welcome to <span class="ultra-title-arbor">Arbor</span>`;
+
+        const arbor = title.querySelector(".ultra-title-arbor");
+
+        arbor.addEventListener("click", () => {
+            if (arbor.dataset.ultraActivated === "true") return;
+
+            arbor.dataset.ultraActivated = "true";
+            arbor.textContent = "Arbor 𝖀𝓛𝓣ℛ𝓐!";
+            arbor.classList.remove("ultra-title-pop");
+            void arbor.offsetWidth;
+            arbor.classList.add("ultra-title-pop");
+        });
+    }
+
+    const icons = [
+        `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="3.6" fill="currentColor"/><path d="M5.2 19.4c.8-3.4 3.5-5.1 6.8-5.1s6 1.7 6.8 5.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+        `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="10.4" width="14" height="9.6" rx="2.4" fill="currentColor"/><path d="M8.2 10.4V7.8a3.8 3.8 0 0 1 7.6 0v2.6" stroke="currentColor" stroke-width="2.2"/></svg>`
+    ];
+
+    container.querySelectorAll(".textfield-container").forEach((field, index) => {
+        if (field.querySelector(".ultra-field-icon")) return;
+
+        const icon = document.createElement("div");
+        icon.className = "ultra-field-icon";
+        icon.innerHTML = icons[index] || icons[0];
+        field.appendChild(icon);
+    });
+
+    const inputs = [...container.querySelectorAll(".textfield-input.login-container__field")];
+
+    const resizeInputText = input => {
+        const wrapper = input.closest(".textfield-input-wrapper");
+        if (!wrapper) return;
+
+        const computed = getComputedStyle(input);
+        const availableWidth =
+            input.clientWidth -
+            parseFloat(computed.paddingLeft || 0) -
+            parseFloat(computed.paddingRight || 0) -
+            2;
+
+        if (availableWidth <= 0) return;
+
+        const canvas = resizeInputText.canvas || (resizeInputText.canvas = document.createElement("canvas"));
+        const context = canvas.getContext("2d");
+        const baseSize = 14;
+        const minSize = 10;
+        const value = input.value || input.placeholder || "";
+        const fontFamily = computed.fontFamily;
+        const fontWeight = computed.fontWeight;
+        let chosenSize = baseSize;
+
+        context.font = `${fontWeight} ${baseSize}px ${fontFamily}`;
+        const fullWidth = context.measureText(value).width;
+
+        if (fullWidth > availableWidth) {
+            chosenSize = Math.max(minSize, baseSize * (availableWidth / fullWidth));
+        }
+
+        input.style.setProperty("--ultra-input-size", `${chosenSize.toFixed(2)}px`);
+    };
+
+    const refreshInputSizes = () => {
+        inputs.forEach(resizeInputText);
+    };
+
+    inputs.forEach(input => {
+        input.addEventListener("input", () => resizeInputText(input));
+        input.addEventListener("change", () => resizeInputText(input));
+        input.addEventListener("paste", () => requestAnimationFrame(() => resizeInputText(input)));
+        input.addEventListener("animationstart", () => resizeInputText(input));
+    });
+
+    if (typeof ResizeObserver !== "undefined") {
+        const inputResizeObserver = new ResizeObserver(refreshInputSizes);
+        inputs.forEach(input => inputResizeObserver.observe(input));
+    }
+
+    refreshInputSizes();
+    requestAnimationFrame(refreshInputSizes);
+    setTimeout(refreshInputSizes, 500);
+    setTimeout(refreshInputSizes, 1500);
+
+    const submitButton = container.querySelector(".login-submit-button");
+    if (submitButton) {
+        submitButton.addEventListener("pointermove", () => {});
+    }
+
+    let pointerFrame = null;
+    let pointerX = 0;
+    let pointerY = 0;
+
+    const updateCardTilt = () => {
+        pointerFrame = null;
+        if (!container.isConnected) return;
+
+        const rect = container.getBoundingClientRect();
+        const x = (pointerX - (rect.left + rect.width / 2)) / rect.width;
+        const y = (pointerY - (rect.top + rect.height / 2)) / rect.height;
+        const rotateX = Math.max(-1.15, Math.min(1.15, -y * 2.3));
+        const rotateY = Math.max(-1.15, Math.min(1.15, x * 2.3));
+
+        container.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        container.style.setProperty("--ultra-mx", `${pointerX - rect.left}px`);
+        container.style.setProperty("--ultra-my", `${pointerY - rect.top}px`);
+    };
+
+    container.addEventListener("pointermove", event => {
+        if (reducedMotion) return;
+
+        pointerX = event.clientX;
+        pointerY = event.clientY;
+
+        if (!pointerFrame) pointerFrame = requestAnimationFrame(updateCardTilt);
+    });
+
+    container.addEventListener("pointerleave", () => {
+        if (pointerFrame) cancelAnimationFrame(pointerFrame);
+        pointerFrame = null;
+        container.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+        container.style.setProperty("--ultra-mx", "50%");
+        container.style.setProperty("--ultra-my", "30%");
+    });
+
+    const readStoredValue = key => {
+        try {
+            const value = localStorage.getItem(key);
+            if (!value) return null;
+
+            try {
+                return JSON.parse(value);
+            } catch {
+                return value;
+            }
+        } catch {
+            return null;
+        }
+    };
+
+    const getImageData = value => {
+        if (typeof value === "string" && value.startsWith("data:image/")) return value;
+
+        if (value && typeof value === "object") {
+            if (typeof value.pfp === "string" && value.pfp.startsWith("data:image/")) return value.pfp;
+            if (typeof value.image === "string" && value.image.startsWith("data:image/")) return value.image;
+            if (typeof value.data === "string" && value.data.startsWith("data:image/")) return value.data;
+        }
+
+        return null;
+    };
+
+    const customPFP = readStoredValue("arborCustomPFP");
+    const currentPFP = readStoredValue("currentPFP");
+    const currentUser = readStoredValue("arborCurrentUser");
+
+    const profileImage =
+        getImageData(customPFP) ||
+        getImageData(currentPFP) ||
+        getImageData(currentUser);
+
+    const username =
+        currentUser && typeof currentUser === "object" && typeof currentUser.user === "string"
+            ? currentUser.user
+            : "Your account";
+
+    if (profileImage) {
+        const account = document.createElement("div");
+        account.className = "ultra-account";
+
+        const accountImage = document.createElement("img");
+        accountImage.src = profileImage;
+        accountImage.alt = "";
+
+        const accountName = document.createElement("span");
+        accountName.textContent = username;
+
+        account.append(accountImage, accountName);
+        host.appendChild(account);
+
+        if (typeof attachTooltip === "function") {
+            attachTooltip(".ultra-account", "Your Account", username);
+        }
+    }
+
+    const credit = document.createElement("div");
+    credit.className = "ultra-ai-credit";
+    credit.textContent = "Part of this was generated by AI. I'm sorry.";
+    host.appendChild(credit);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 const onArbor = location.hostname === 'sir-henry-floyd-grammar-school.uk.arbor.education';
 const onDiscord = /(^|\.)discord\.com$/.test(location.hostname);
 
@@ -18819,6 +19238,7 @@ function runAll() {
 
     organiseMisCal1()
     darkFull()
+    ultraLogin()
     twitter()
     reportHandler()
     arborGC()
@@ -18851,7 +19271,7 @@ if (!existingScript) {
 
   }
     maintenanceMode()
-    
+
     sidebarSys()
     fixedReport()
     betterNav()
@@ -18893,6 +19313,7 @@ if (document.readyState === 'loading') {
     setTimeout(arborUltraYay, 1200);
     });
 }
+
 
 
 
